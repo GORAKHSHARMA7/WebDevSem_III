@@ -1,0 +1,19 @@
+{
+  "name": "assignment3-http-server",
+  "version": "1.0.0",
+  "description": "Static file and custom header HTTP server built with Node.js built-in http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nodejs",
+    "http",
+    "headers",
+    "static-server"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
