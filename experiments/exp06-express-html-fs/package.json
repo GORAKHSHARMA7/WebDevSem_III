@@ -1,0 +1,14 @@
+{
+  "name": "exp06-express-html-fs",
+  "version": "1.0.0",
+  "description": "Express.js server serving separate HTML files using Node.js fs module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
