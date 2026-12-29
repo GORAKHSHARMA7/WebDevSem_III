@@ -1,0 +1,26 @@
+{
+  "name": "assignment5-student-records-api",
+  "version": "1.0.0",
+  "description": "Student Records Management REST API using Node.js, Express.js, and MongoDB (Mongoose)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "rest-api",
+    "crud"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mongoose": "^8.9.5"
+  }
+}
