@@ -1,0 +1,11 @@
+{
+  "name": "exp05-http-crud-routes",
+  "version": "1.0.0",
+  "description": "GET, POST, PUT, DELETE routes using Node.js built-in http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
