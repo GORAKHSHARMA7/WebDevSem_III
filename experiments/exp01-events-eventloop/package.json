@@ -1,0 +1,11 @@
+{
+  "name": "exp01-events-eventloop",
+  "version": "1.0.0",
+  "description": "Custom EventEmitter, DOM-like event handling, and Event Loop visualization in Node.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
