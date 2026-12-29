@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📚</div>
+        <div>
+          <h1>Library Management System</h1>
+          <p>Manage, update, and track book records seamlessly</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="status-pill"><span class="dot"></span> API Connected</span>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-grid" aria-label="Library statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Books</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </div>
+      <div class="stat-card available">
+        <span class="stat-label">Available</span>
+        <strong class="stat-value" id="statAvailable">0</strong>
+      </div>
+      <div class="stat-card issued">
+        <span class="stat-label">Issued</span>
+        <strong class="stat-value" id="statIssued">0</strong>
+      </div>
+      <div class="stat-card genres">
+        <span class="stat-label">Genres</span>
+        <strong class="stat-value" id="statGenres">0</strong>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <main class="main-grid">
+      <!-- Add / Edit Form Panel -->
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2 id="formTitle">Add New Book</h2>
+          <span class="mode-badge" id="modeBadge">POST /books</span>
+        </div>
+
+        <form id="bookForm" autocomplete="off">
+          <input type="hidden" id="bookId" />
+
+          <div class="field">
+            <label for="title">Book Title</label>
+            <input type="text" id="title" placeholder="e.g., Clean Code" required />
+          </div>
+
+          <div class="field">
+            <label for="author">Author</label>
+            <input type="text" id="author" placeholder="e.g., Robert C. Martin" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="genre">Genre</label>
+              <input type="text" id="genre" placeholder="e.g., Programming" list="genreOptions" required />
+              <datalist id="genreOptions">
+                <option value="Programming"></option>
+                <option value="Fiction"></option>
+                <option value="Biography"></option>
+                <option value="Self-Help"></option>
+                <option value="Science"></option>
+                <option value="History"></option>
+              </datalist>
+            </div>
+
+            <div class="field">
+              <label for="year">Year</label>
+              <input type="number" id="year" placeholder="2024" min="1000" max="2100" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="status">Availability Status</label>
+            <select id="status">
+              <option value="Available">Available</option>
+              <option value="Issued">Issued</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Add Book</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancelBtn">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Books Catalog Panel -->
+      <section class="panel catalog-panel">
+        <div class="panel-header catalog-header">
+          <div>
+            <h2>Book Catalog</h2>
+            <p class="panel-sub" id="catalogCount">Showing 0 books</p>
+          </div>
+
+          <div class="toolbar">
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search title, author, or genre..."
+              aria-label="Search books"
+            />
+            <select id="statusFilter" class="filter-select" aria-label="Filter by status">
+              <option value="All">All Status</option>
+              <option value="Available">Available</option>
+              <option value="Issued">Issued</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="books-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title &amp; Author</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">Loading books...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
