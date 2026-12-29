@@ -1,0 +1,11 @@
+{
+  "name": "exp03-http-server",
+  "version": "1.0.0",
+  "description": "Basic HTTP server responding with Hello World, custom headers, and status code",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
